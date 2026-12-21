@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2465a8">
+    <title>Wi-Fi password — Hackathon</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: #f6f2e9;
+            color: #24211e;
+            font-family: Inter, system-ui, sans-serif;
+            text-align: center
+        }
+
+        main {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            border: 1px solid rgba(36, 33, 30, .16);
+            border-radius: 14px;
+            padding: 32px 24px
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: #2465a8;
+            letter-spacing: -.04em
+        }
+
+        p {
+            color: #716b63;
+            overflow-wrap: anywhere
+        }
+
+        p strong {
+            color: #24211e
+        }
+
+        #qr {
+            width: fit-content;
+            margin: 24px auto
+        }
+
+        #qr img,
+        #qr canvas {
+            max-width: 100%;
+            height: auto
+        }
+
+        a,
+        button {
+            display: inline-block;
+            margin: 8px;
+            padding: 13px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: #24211e;
+            color: #fff;
+            font: 700 14px Inter, system-ui, sans-serif;
+            text-decoration: none;
+            cursor: pointer
+        }
+
+        a:hover,
+        button:hover {
+            background: #2465a8
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Join the Wi-Fi</h1>
+        <p>Scan this code with your phone camera.</p>
+        <div id="qr"></div>
+        <p>Network: <strong id="name"></strong><br>Password: <strong id="pass"></strong></p>
+        <button id="copy" type="button">Copy password</button>
+        <a href="index.html">Back to home</a>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        // Change these two lines
+        const WIFI_NAME = 'Menace';
+        const WIFI_PASSWORD = 'password';
+
+        const esc = s => s.replace(/([\\;,:"])/g, '\\$1');
+        document.getElementById('name').textContent = WIFI_NAME;
+        document.getElementById('pass').textContent = WIFI_PASSWORD;
+        const copy = document.getElementById('copy');
+        copy.onclick = async () => {
+            try { await navigator.clipboard.writeText(WIFI_PASSWORD); copy.textContent = 'Password copied'; }
+            catch { copy.textContent = 'Select the password to copy'; }
+        };
+        new QRCode(document.getElementById('qr'), { text: `WIFI:T:WPA;S:${esc(WIFI_NAME)};P:${esc(WIFI_PASSWORD)};;`, width: 220, height: 220 });
+    </script>
+</body>
+
+</html>
